@@ -1,6 +1,6 @@
 public class SinglyNode<E>{
     private E value;
-    private SinglyNode next;
+    private SinglyNode<E> next;
 
     public SinglyNode(E value) {
         this.value = value;
