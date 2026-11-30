@@ -1,3 +1,5 @@
+package models.Nodes;
+
 public class SinglyNode<E>{
     private E value;
     private SinglyNode<E> next;

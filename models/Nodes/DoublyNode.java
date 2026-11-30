@@ -1,3 +1,5 @@
+package models.Nodes;
+
 public class DoublyNode<E>{
     private E value;
     private DoublyNode<E> next;
