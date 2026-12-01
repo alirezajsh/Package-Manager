@@ -1,6 +1,6 @@
-package models.LinkList;
+package model.LinkList;
 
-import models.Nodes.DoublyNode;
+import model.Nodes.DoublyNode;
 
 public class DoublyLinkList<E>{
     private DoublyNode<E> head;

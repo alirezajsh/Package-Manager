@@ -1,8 +1,41 @@
-import java.util.Scanner;
-import controllers.Controller;
-public class Main{
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+package view;
 
+import controllers.Controller;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args){
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("=============================================\n" + "   Package Manager Simulator  v1.0\n" +"=============================================\n" +"Type 'help' to see the list of commands.");
+        
+        String operation;
+        String packge;
+        String answer;
+        while(true){
+            System.out.print(">>>");
+            operation = scanner.next();
+            if(operation.equals("help")){
+                System.out.println("================ AVAILABLE COMMANDS ================\n" +"  install <package>   Install a package\n" +"  remove  <package>   Remove an installed package\n" +"  list                Show all available packages\n" +"  history             Show successful commands\n" +"  help                Show this help menu\n" +"  exit                Exit the simulator\n" +"====================================================");
+            }else if(operation.equals("install")){
+                packge = scanner.next();
+                Controller.getAnswer(operation,  null);
+                System.out.print("The following package will be installed:\n" + "  Package : requests\n" +"  Version : 2.31.0\n" +"Do you want to continue? [y/n]:");
+            }else if(operation.equals("remove")){
+                packge = scanner.next();
+            }else if(operation.equals("list")){
+                Controller.getAnswer("list", null);
+            }else if(operation.equals("history")){
+                
+            }else if(operation.equals("exit")){
+                System.out.print("Do you want to exit the Program?[y/n]: ");
+                if(scanner.next() == "y"){
+                    System.exit(0);
+                }
+            }else {
+                System.out.println("nonvalid order");
+            }
+        }
+        
+        
     }
 }

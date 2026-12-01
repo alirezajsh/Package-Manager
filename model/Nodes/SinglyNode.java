@@ -1,4 +1,4 @@
-package models.Nodes;
+package model.Nodes;
 
 public class SinglyNode<E>{
     private E value;

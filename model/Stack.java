@@ -1,5 +1,5 @@
-package models;
-import models.Nodes.SinglyNode;
+package model;
+import model.Nodes.SinglyNode;
 
 public class Stack<E>{
     private SinglyNode<E> head;

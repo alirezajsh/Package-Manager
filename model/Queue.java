@@ -1,6 +1,6 @@
-package models;
+package model;
 
-import models.Nodes.SinglyNode;
+import model.Nodes.SinglyNode;
 
 public class Queue<E>{
     private SinglyNode<E> head;
