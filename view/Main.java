@@ -11,6 +11,7 @@ public class Main {
         String operation;
         String packge;
         String answer;
+        String userAnswer;
         while(true){
             System.out.print(">>>");
             operation = scanner.next();
@@ -18,10 +19,23 @@ public class Main {
                 System.out.println("================ AVAILABLE COMMANDS ================\n" +"  install <package>   Install a package\n" +"  remove  <package>   Remove an installed package\n" +"  list                Show all available packages\n" +"  history             Show successful commands\n" +"  help                Show this help menu\n" +"  exit                Exit the simulator\n" +"====================================================");
             }else if(operation.equals("install")){
                 packge = scanner.next();
-                Controller.getAnswer(operation,  null);
-                System.out.print("The following package will be installed:\n" + "  Package : requests\n" +"  Version : 2.31.0\n" +"Do you want to continue? [y/n]:");
+                System.out.print("Do you want to install " + packge + " ?[y/n]:");
+                userAnswer = scanner.next();
+                if(userAnswer.equals("y") || userAnswer.equals("Y")){
+                    Controller.getAnswer(operation,  packge);
+                    System.out.print("The following package will be installed:\n" + "  Package : requests\n" +"  Version : 2.31.0\n" +"Do you want to continue? [y/n]:");
+                }
             }else if(operation.equals("remove")){
                 packge = scanner.next();
+                System.out.print("Do you want to remove " + packge + " ?[y/n]:");
+                userAnswer = scanner.next();
+                if(userAnswer.equals("y") || userAnswer.equals("Y")){
+                    if (Controller.getAnswer(operation,  packge)){
+                        System.out.print("The following package will be removed  :\n" + "  Package : requests\n" +"  Version : 2.31.0\n" +"Do you want to continue? [y/n]:");
+                    }else {
+                        System.out.println("some thing went wrong");
+                    }
+                }
             }else if(operation.equals("list")){
                 Controller.getAnswer("list", null);
             }else if(operation.equals("history")){
@@ -32,7 +46,7 @@ public class Main {
                     System.exit(0);
                 }
             }else {
-                System.out.println("nonvalid order");
+                System.out.println("unvalid order");
             }
         }
         
