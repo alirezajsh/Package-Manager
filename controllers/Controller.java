@@ -8,8 +8,10 @@ import Exceptions.*;
 
 
 public class Controller{
+    private static Stack<String> helpStack = new Stack<String>();
     private static Stack<String> stack = new Stack<String>();
     private static Queue<String> queue = new Queue<String>();
+    
     private static SinglyLinkList<MyPackage> packages = new SinglyLinkList<MyPackage>();
     static int tempIndex;
     static String tempPackage;
@@ -27,39 +29,43 @@ public class Controller{
 
     }
     // for prevalidation
-    public static boolean getAnswer(String operation, String packge) throws Exception{
+    public static String getAnswer(String operation, String packge){
         if(operation.equals("install")){
             tempIndex = isPackageExist(packge);
-            if(tempIndex == -1) throw new PackageNotFoundException();
+            if(tempIndex == -1) return "package not found";
+            if(isPackageInstalled(packge) != -1) return "package already installed";
+            return "success";
         }else if(operation.equals("remove")){
             tempIndex  = isPackageInstalled(packge);
-            if(tempIndex == -1) throw new PackageNotFoundException();
+            if(tempIndex == -1) return "package not installed";
+            return "success";
         }else if(operation.equals("list")){
-            
+            return "success";
         }else {
-            throw new OperationNotFoundException();
+            return "some thing went wrong";
         }
-        return true;
     }
     // for making the change what the user want
-    public static String doOperation(String operation){
+    public static String doOperation(String operation, String packge){
         if(operation.equals("install")){
+            install(tempIndex);
+            queue = getListOfPackage(tempIndex);
             
             stack.push("install " + tempPackage);
+            return "the " + packge + " was installed";
         }else if(operation.equals("remove")){
-            
+            remove(tempIndex);
             stack.push("remove " + tempPackage);
+            return "the " + packge + " was removed";
         }else if(operation.equals("list")){
-            stack.push("list");
-        }else if(operation.equals("history")){
-            stack.push("history");
-        }else {
             
+        }else if(operation.equals("history")){
+            return getHistory();
         }
-        return "";
+        return "some thing went wrong";
     }
     // function for finding a package in all package
-    public static int isPackageExist(String name){
+    static int isPackageExist(String name){
         for(int i = 0;i < Data.packages.length;i++){
             if(Data.packages[i].getName().equals(name)){
                 return i;
@@ -69,14 +75,40 @@ public class Controller{
     }
     
     // find the package in the installed package
-    public static int isPackageInstalled(String name){
-        for(int i = 0;i < Data.myPackage.length;i++){
-            if(Data.myPackage[i].getName().equals(name)){
+    static int isPackageInstalled(String name){
+        for(int i = 0;i < Data.myPackage.getSize();i++){
+            if(Data.myPackage.get(i).getName().equals(name)){
                 return i;
             }
         }
         return -1;
     }
 
+    static void install(int i){
+        Data.myPackage.add(Data.packages[i]);
+    }
 
+    static void remove(int i){
+        Data.myPackage.remove(Data.packages[i]);
+    }
+
+    static String getHistory(){
+        StringBuilder sb = new StringBuilder("");
+        while(!stack.isEmpty()) {
+            helpStack.push(stack.pop());
+            sb.append(helpStack.peek() + "\n");
+        }
+        while(!helpStack.isEmpty()){
+            stack.push(helpStack.pop());
+        }
+        return sb.toString();
+    }
+
+    static Queue<String> getListOfPackage(int index){
+        Queue<String> queue = new Queue();
+        for(int i = 0;i < Data.packages[index].getDependencies().length;i++){
+            queue.enqueue(Data.packages[i].getDependencies()[i].getName());
+        }
+        return queue;
+    }
 }

@@ -1,10 +1,12 @@
 package Data;
 
+
 import model.MyPackage;
+import model.LinkList.*;
 
 public class Data {
     public static MyPackage[] packages;
-    public static MyPackage[] myPackage;
+    public static SinglyLinkList<MyPackage> myPackage;
     static{
         packages = new MyPackage[] {
             new MyPackage("app", new MyPackage[] {
@@ -14,9 +16,7 @@ public class Data {
             new MyPackage("utils", new MyPackage[]{}),
             new MyPackage("standalone", new MyPackage[] { })
         };
-        myPackage = new MyPackage[]{
-           
-        };
+        myPackage = new SinglyLinkList<MyPackage>();
     }
     
     

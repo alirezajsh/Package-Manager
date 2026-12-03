@@ -27,4 +27,16 @@ public class SinglyLinkList<E>{
 
         node.setNext(node.getNext().getNext());
     }
+
+    public E get(int n){
+        SinglyNode<E> temp = this.head;
+        for(int i = 0;i < n;i++){
+            if(temp != null){
+                temp = temp.getNext();
+            }
+        }
+        return temp.getValue();
+    }
+
+    public int getSize(){return this.size;}
 }
