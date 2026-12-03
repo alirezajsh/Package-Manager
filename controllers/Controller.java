@@ -50,7 +50,9 @@ public class Controller{
         if(operation.equals("install")){
             install(tempIndex);
             queue = getListOfPackage(tempIndex);
-            
+            while(!queue.isEmpty()){
+                
+            }
             stack.push("install " + tempPackage);
             return "the " + packge + " was installed";
         }else if(operation.equals("remove")){

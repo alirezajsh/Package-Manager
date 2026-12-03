@@ -27,4 +27,6 @@ public class Queue<E>{
         if (this.head == null) return null;
         return this.head.getValue();
     }
+
+    public boolean isEmpty(){return this.head == null;}
 }
