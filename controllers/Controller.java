@@ -43,6 +43,7 @@ public class Controller{
             tempPackage = packge;
             tempIndex  = isPackageInstalled(packge);
             if(tempIndex == -1) return "package not installed";
+            if(isNeeded(Data.packages[tempIndex])) return "the package was needed for another package";
             return "success";
         }else if(operation.equals("list")){
             return "success";
@@ -120,11 +121,7 @@ public class Controller{
 
     static void remove(int i){
         Data.myPackage.remove(Data.packages[i]);
-        for(MyPackage p : Data.packages){
-            if(p != Data.packages[i]){
-                
-            }
-        }
+        
     }
 
     static String getHistory(){
@@ -188,5 +185,24 @@ public class Controller{
         }
 
         return sb.toString();
+    }
+
+    static boolean isNeeded(MyPackage pck){
+        for(MyPackage p : Data.packages){
+            if(p != pck){
+                if(isExist(pck, p)) return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean isExist(MyPackage p1, MyPackage p2){
+        for(MyPackage p : p2.getDependencies()){
+            if(p1.equals(p)){
+                return true;
+            }
+            if(isExist(p1, p)) return true;
+        }
+        return false;
     }
 }

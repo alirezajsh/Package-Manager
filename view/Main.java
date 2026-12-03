@@ -57,10 +57,10 @@ public class Main {
             }else if(operation.equals("exit")){
                 System.out.print("Do you want to exit the Program?[y/n]: ");
                 if(scanner.next().equals("y")){
-                    System.exit(0);;
+                    System.exit(0);
                 }
             }else {
-                System.out.println("unvalid order");
+                System.out.println("unvalid operation");
             }
         }
         
