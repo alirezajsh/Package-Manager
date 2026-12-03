@@ -39,10 +39,11 @@ public class Main {
                     System.out.print("Do you want to remove " + packge + " ?[y/n]:");
                     userAnswer = scanner.next();
                     if(userAnswer.equals("y") || userAnswer.equals("Y")){
-                        if (Controller.doOperation(operation,  packge).equals("success")){
+                        controllerAnswer = Controller.doOperation(operation,  packge);
+                        if (controllerAnswer.equals("success")){
                             System.out.print("the package was removed");
                         }else {
-                            System.out.println("the package was not removed");
+                            System.out.println(controllerAnswer);
                         }
                     }
                 }else {
@@ -50,13 +51,13 @@ public class Main {
                 }
             }else if(operation.equals("list")){
 
-                Controller.doOperation("list", null);
+                System.out.println(Controller.doOperation("list", null));
             }else if(operation.equals("history")){
-                
+                System.out.println(Controller.doOperation("history", null));
             }else if(operation.equals("exit")){
                 System.out.print("Do you want to exit the Program?[y/n]: ");
-                if(scanner.next() == "y"){
-                    System.exit(0);
+                if(scanner.next().equals("y")){
+                    System.exit(0);;
                 }
             }else {
                 System.out.println("unvalid order");

@@ -15,7 +15,7 @@ public class Queue<E>{
         this.tail = node;
     }
 
-    public E dequeue(E e){
+    public E dequeue(){
         if (this.head == null) return null;
         this.size--;
         E temp = this.head.getValue();

@@ -8,11 +8,18 @@ public class MyPackage {
     private String name;
     private MyPackage[] dependencies;
     private int dependenciesNumber;
+    private int index;
     
     public MyPackage(String name, MyPackage[] dependencies){
         this.name = name;
         this.dependencies = dependencies;
         this.dependenciesNumber = dependencies.length;
+        this.index = dependenciesNumber;
+    }
+
+    public MyPackage(String name, MyPackage[] dependencies, int index){
+        this(name, dependencies);
+        this.index = 0;
     }
     
     public String getName(){return this.name;}
@@ -30,5 +37,15 @@ public class MyPackage {
     @Override
     public int hashCode() {
         return Objects.hash(name);
+    }
+
+    public void installDependencies(MyPackage p){
+        this.dependencies[index] = p;
+        index++;
+    }
+
+    @Override 
+    public String toString(){
+        return this.name;
     }
 }
