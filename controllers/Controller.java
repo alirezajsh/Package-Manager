@@ -11,8 +11,8 @@ public class Controller{
     private static Stack<String> helpStack = new Stack<String>();
     private static Stack<String> stack = new Stack<String>();
     private static Queue<MyPackage> queue;
-    private static SinglyLinkList<MyPackage> dependencies = new SinglyLinkList<MyPackage>();
-    private static SinglyLinkList<MyPackage> packages = new SinglyLinkList<MyPackage>();
+    public static SinglyLinkList<MyPackage> dependencies = new SinglyLinkList<MyPackage>();
+    public static SinglyLinkList<MyPackage> packages = new SinglyLinkList<MyPackage>();
     static int tempIndex;
     static String tempPackage;
 
@@ -38,6 +38,7 @@ public class Controller{
             if(isPackageInstalled(packge) != -1) return "package already installed";
             String answer = hasCircle(Data.packages[tempIndex], null);
             if(!answer.equals("")) return "Circular Exception : " + answer;
+
             return "success";
         }else if(operation.equals("remove")){
             tempPackage = packge;
@@ -121,7 +122,21 @@ public class Controller{
 
     static void remove(int i){
         Data.myPackage.remove(Data.packages[i]);
-        
+        packages.remove(Data.packages[i]);
+        for(MyPackage p : Data.packages[i].getDependencies()){
+            if(!isDependencyNeeded(p, Data.packages[i])){
+                remove(p, Data.packages[i]);
+            }
+        }
+    }
+    static void remove(MyPackage packge, MyPackage root){
+        Data.myPackage.remove(packge);
+        dependencies.remove(packge);
+        for(MyPackage p : packge.getDependencies()){
+            if(!isDependencyNeeded(p, root)){
+                remove(p, root);
+            }
+        }
     }
 
     static String getHistory(){
@@ -155,18 +170,18 @@ public class Controller{
     }
 
     static String hasCircle(MyPackage packge, SinglyLinkList<MyPackage> linkList){
-        linkList = new SinglyLinkList<MyPackage>();
+        if(linkList == null) linkList = new SinglyLinkList<MyPackage>();
         String answer;
         for(MyPackage p : linkList){
             if(p.equals(packge)){
-                return linkList.toString() + p;
+                return linkList.toString()+ "->" + p;
             }
         }
         for(int i = 0;i < packge.getDependencies().length;i++){
-            linkList.add(packge.getDependencies()[i]);
+            linkList.add(packge);
             answer = hasCircle(packge.getDependencies()[i], linkList);
             if(!answer.equals("")){
-                return packge + answer;
+                return answer;
             }
             linkList.remove(packge.getDependencies()[i]);
         }
@@ -188,8 +203,8 @@ public class Controller{
     }
 
     static boolean isNeeded(MyPackage pck){
-        for(MyPackage p : Data.packages){
-            if(p != pck){
+        for(MyPackage p : Data.myPackage){
+            if(!p.equals(pck)){
                 if(isExist(pck, p)) return true;
             }
         }
@@ -202,6 +217,15 @@ public class Controller{
                 return true;
             }
             if(isExist(p1, p)) return true;
+        }
+        return false;
+    }
+
+    static boolean isDependencyNeeded(MyPackage dep, MyPackage root){
+        for(MyPackage p : Data.packages){
+            if(!p.equals(root)){
+                if(isExist(dep, p)) return true;
+            }
         }
         return false;
     }

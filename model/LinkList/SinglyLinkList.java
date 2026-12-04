@@ -10,6 +10,12 @@ public class SinglyLinkList<E> implements Iterable<E> {
     private SinglyNode<E> tail;
     private int size;
 
+    public SinglyLinkList(){
+        this.head = null;
+        this.tail = null;
+        this.size = 0;
+    }
+
     public void add(E e){
         SinglyNode<E> node = new SinglyNode<E>(e);
         size++;
@@ -24,15 +30,21 @@ public class SinglyLinkList<E> implements Iterable<E> {
     public void remove(E e){
         if(this.head == null) return;
         SinglyNode<E> node = this.head;
+        this.size--;
+        if(size == 0) {
+            this.head = null;
+            this.tail = null;
+            return ;
+        }
         if(e.equals(this.head.getValue())){
             this.head = this.head.getNext();
             return;
         }
-        while(node != null && !node.getNext().getValue().equals(e)){
+        while(node != null && node.getNext() != null && !node.getNext().getValue().equals(e)){
             node = node.getNext();
         }
 
-        if(node == null) return;
+        if(node == null || node.getNext() == null) return;
         node.setNext(node.getNext().getNext());
     }
 
@@ -77,6 +89,7 @@ public class SinglyLinkList<E> implements Iterable<E> {
 
     @Override 
     public String toString(){
+        if(this.head == null)return "";
         SinglyNode<E> node = this.head;
         StringBuilder sb = new StringBuilder("");
         while(node.getNext() != null){

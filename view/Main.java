@@ -2,6 +2,13 @@ package view;
 
 import controllers.Controller;
 import java.util.Scanner;
+import Data.Data;
+import model.MyPackage;
+
+/* 
+javac -d bin view/Main.java                                                                                   
+java -cp bin view.Main
+*/
 
 public class Main {
     public static void main(String[] args){
@@ -50,8 +57,11 @@ public class Main {
                     System.out.println(controllerAnswer);
                 }
             }else if(operation.equals("list")){
-
-                System.out.println(Controller.doOperation("list", null));
+                controllerAnswer = Controller.doOperation("list", null);
+                if(controllerAnswer.equals(""))
+                    System.out.println("No Package");
+                else 
+                    System.out.println(controllerAnswer);
             }else if(operation.equals("history")){
                 System.out.println(Controller.doOperation("history", null));
             }else if(operation.equals("exit")){
@@ -62,6 +72,14 @@ public class Main {
             }else {
                 System.out.println("unvalid operation");
             }
+            System.out.println("installed Package: " + Data.myPackage);
+            System.out.print("packages: ");
+            for(MyPackage p : Data.packages){
+                System.out.print(p + " ");
+            }
+            System.out.println();
+            System.out.println("Dependencies: "+Controller.dependencies);
+            System.out.println("Packages: " + Controller.packages);
         }
         
         

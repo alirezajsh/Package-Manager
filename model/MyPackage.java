@@ -48,4 +48,6 @@ public class MyPackage {
     public String toString(){
         return this.name;
     }
+
+    public void setDependencies(MyPackage[] dep){this.dependencies = dep;}
 }

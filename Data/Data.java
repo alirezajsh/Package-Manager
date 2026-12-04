@@ -7,18 +7,20 @@ import model.LinkList.*;
 public class Data {
     public static MyPackage[] packages;
     public static SinglyLinkList<MyPackage> myPackage;
-    static{
-        packages = new MyPackage[] {
-            new MyPackage("app", new MyPackage[] {
-                new MyPackage("lodash", new MyPackage[]{}),
-                new MyPackage("express", new MyPackage[]{})
-            }),
-            new MyPackage("utils", new MyPackage[]{}),
-            new MyPackage("standalone", new MyPackage[] { })
-        };
+
+    static {
+        MyPackage app        = new MyPackage("app", new MyPackage[]{});
+        MyPackage lodash     = new MyPackage("lodash", new MyPackage[]{});
+        MyPackage utils      = new MyPackage("utils", new MyPackage[]{});
+        MyPackage standalone = new MyPackage("standalone", new MyPackage[]{});
+
+        
+        app.setDependencies(new MyPackage[]{ lodash, utils });
+        utils.setDependencies(new MyPackage[]{ app });
+
+  
+        packages = new MyPackage[]{ app, utils, standalone };
+
         myPackage = new SinglyLinkList<MyPackage>();
     }
-    
-    
-    
 }
