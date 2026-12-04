@@ -72,14 +72,7 @@ public class Main {
             }else {
                 System.out.println("unvalid operation");
             }
-            System.out.println("installed Package: " + Data.myPackage);
-            System.out.print("packages: ");
-            for(MyPackage p : Data.packages){
-                System.out.print(p + " ");
-            }
-            System.out.println();
-            System.out.println("Dependencies: "+Controller.dependencies);
-            System.out.println("Packages: " + Controller.packages);
+            
         }
         
         

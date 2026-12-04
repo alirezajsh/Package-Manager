@@ -177,14 +177,15 @@ public class Controller{
                 return linkList.toString()+ "->" + p;
             }
         }
+        linkList.add(packge);
         for(int i = 0;i < packge.getDependencies().length;i++){
-            linkList.add(packge);
+            
             answer = hasCircle(packge.getDependencies()[i], linkList);
             if(!answer.equals("")){
                 return answer;
             }
-            linkList.remove(packge.getDependencies()[i]);
         }
+        linkList.remove(packge);
         return "";
     }
 
