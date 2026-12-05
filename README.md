@@ -1,2 +1,5 @@
-# Package-Manager
-I'm building a package manager. I want you to know this project is for the Data Structures course taught by Dr. Tabeh Al-Hajjah at the University of Isfahan.
+ برای بخش تاریخچه چون باید از آخر به اول چاپ شود از استک استفاده شده و برای اینکه در دفعات بعدی دوباره درست کار کند یک استک کمکی هست که بعد از چاپ تاریخچه دوباره المنت ها را به استک اصلی اضافه کند
+
+ برای پکیج ها چون نیاز به طول نامحدود و دسترسی به هر عنصر هست لینک لیست بهترین گزینه هست
+
+ برای نصب وابستگی ها باید یکی نصب شوند که همین به معنای گذاشتن در صف و یکی یکی نصب کردن است

@@ -2,8 +2,6 @@ package view;
 
 import controllers.Controller;
 import java.util.Scanner;
-import Data.Data;
-import model.MyPackage;
 
 /* 
 javac -d bin view/Main.java                                                                                   
@@ -72,7 +70,15 @@ public class Main {
             }else {
                 System.out.println("unvalid operation");
             }
-            
+            /* 
+            System.out.println("myPackage: "+Data.myPackage);
+            System.out.println("packages: ");
+            for(MyPackage p : Data.packages){
+                System.out.println(p);
+            }
+            System.out.println(Controller.packages);
+            System.out.println(Controller.dependencies);
+            */
         }
         
         

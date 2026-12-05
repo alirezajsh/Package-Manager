@@ -10,7 +10,6 @@ import Exceptions.*;
 public class Controller{
     private static Stack<String> helpStack = new Stack<String>();
     private static Stack<String> stack = new Stack<String>();
-    private static Queue<MyPackage> queue;
     public static SinglyLinkList<MyPackage> dependencies = new SinglyLinkList<MyPackage>();
     public static SinglyLinkList<MyPackage> packages = new SinglyLinkList<MyPackage>();
     static int tempIndex;
@@ -42,8 +41,9 @@ public class Controller{
             return "success";
         }else if(operation.equals("remove")){
             tempPackage = packge;
-            tempIndex  = isPackageInstalled(packge);
-            if(tempIndex == -1) return "package not installed";
+            tempIndex  = isPackageExist(packge);
+            if(tempIndex == -1) return "package not Exist";
+            if(isPackageInstalled(packge) == -1) return "package not installed";
             if(isNeeded(Data.packages[tempIndex])) return "the package was needed for another package";
             return "success";
         }else if(operation.equals("list")){
@@ -111,11 +111,12 @@ public class Controller{
     static String installDependencie(MyPackage p){
         StringBuilder sb = new StringBuilder("");
         sb.append(p.getName()+ ", ");
-        dependencies.add(p);
+        if(!dependencies.isExit(p)) dependencies.add(p);
         if(p.getDependencies().length == 0)return sb.toString();
-        queue = getQueue(p);
+        Queue<MyPackage> queue = getQueue(p);
         while(!queue.isEmpty()){
-            sb.append(installDependencie(queue.dequeue()) + ", ");
+            sb.append(installDependencie(queue.dequeue()));
+
         }
         return sb.toString();
     }

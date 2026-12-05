@@ -87,6 +87,15 @@ public class SinglyLinkList<E> implements Iterable<E> {
         }
     }
 
+    public boolean isExit(E e){
+        SinglyNode<E> node = this.head;
+        while(node != null){
+            if(node.getValue().equals(e)) return true;
+            node = node.getNext();
+        }
+        return false;
+    }
+
     @Override 
     public String toString(){
         if(this.head == null)return "";

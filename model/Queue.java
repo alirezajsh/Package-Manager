@@ -10,7 +10,10 @@ public class Queue<E>{
     public void enqueue(E e){
         SinglyNode<E> node = new SinglyNode<E>(e);
         this.size++;
-        if (this.head == null) this.head = this.tail = node;
+        if (this.head == null){ 
+            this.head = this.tail = node;
+            return ;
+        }
         this.tail.setNext(node);
         this.tail = node;
     }
@@ -19,8 +22,13 @@ public class Queue<E>{
         if (this.head == null) return null;
         this.size--;
         E temp = this.head.getValue();
-        this.head.setNext(this.head.getNext());
+        this.head = this.head.getNext();
+        if(this.head == null) this.tail = null;
         return temp;
+    }
+
+    public int getSize(){
+        return this.size;
     }
 
     public E front(){
@@ -29,4 +37,18 @@ public class Queue<E>{
     }
 
     public boolean isEmpty(){return this.head == null;}
+
+    public String toString(){
+        SinglyNode<E> node = this.head;
+        StringBuilder sb = new StringBuilder("");
+        while(node != null){
+            sb.append(node.getValue());
+            node = node.getNext();
+        }
+        if(sb.toString().equals("")) return "Queue is Empty";
+        return sb.toString();
+
+    }
+
+    
 }
